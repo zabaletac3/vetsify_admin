@@ -41,6 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 # reference projects (copied for development reference only)
-/lideris/
-/lideris-api/
-/backend/
+# /lideris/
+# /lideris-api/
+# /backend/

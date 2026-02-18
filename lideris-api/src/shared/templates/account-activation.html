@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activación de Cuenta</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #333333;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #004080;
+    }
+    ol {
+      padding-left: 20px;
+    }
+    .note {
+      font-size: 0.9em;
+      color: #555555;
+      margin-top: 20px;
+    }
+    .warning {
+      font-size: 0.9em;
+      color: #a94442;
+      background-color: #f2dede;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    .button {
+      display: inline-block; 
+      padding: 12px 24px; 
+      margin-top: 15px; 
+      background-color: rgb(171, 213, 255); 
+      color: #ffffff; 
+      text-decoration: none; 
+      border-radius: 6px;
+      border: 1px solid #004080; 
+      font-weight: bold; 
+      font-size: 16px; 
+      text-align: center;
+      margin-top: 0px;
+    }
+    .temp_password {
+      font-weight: bold;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Activación de Cuenta</h2>
+    <p>Hola,</p>
+    <p>Tu correo electrónico ha sido registrado en nuestro sistema. Para completar el proceso de activación de tu cuenta, por favor sigue los siguientes pasos:</p>
+
+    <ol>
+      <li>Haz clic en el siguiente enlace para acceder a la plataforma:<br>
+        <a href="{{activation_link}}" class="button">Activar mi cuenta</a>
+      </li>
+      <li>Inicia sesión utilizando la siguiente clave temporal:<br>
+        <strong>Clave temporal:</strong> <code class="temp_password">{{temp_password}}</code>
+      </li>
+      <li>Una vez ingreses, se te pedirá que configures una nueva contraseña personal.</li>
+      <li>Después de este paso, tu cuenta quedará activada y lista para usar.</li>
+    </ol>
+
+    <div class="note">
+      <p>Si tú no solicitaste esta cuenta o recibiste este mensaje por error, puedes ignorarlo o eliminarlo. No necesitas hacer nada más.</p>
+    </div>
+
+    <div class="warning">
+      <p>Advertencia: Hacerse pasar por otra persona o acceder a información que no le pertenece constituye un delito y será sancionado conforme a la legislación vigente.</p>
+    </div>
+
+    <p>Gracias por confiar en Pangea Soluciones.</p>
+  </div>
+</body>
+</html>

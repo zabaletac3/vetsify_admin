@@ -1,0 +1,88 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main # choose branch.
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.5.4
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY  }}
+
+      - name: Generate .env file
+        run: |
+          echo "MONGO_DB_NAME_MAIN=${{ secrets.MONGO_DB_NAME_MAIN }}" >> .env
+          echo "MONGO_STRING_CONNECTION=${{ secrets.MONGO_STRING_CONNECTION }}" >> .env
+          echo "JWT_SECRET=${{ secrets.JWT_SECRET }}" >> .env
+          echo "PORT=${{ secrets.PORT }}" >> .env
+          echo "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}" >> .env
+          echo "RESEND_FROM_EMAIL=${{ secrets.RESEND_FROM_EMAIL }}" >> .env
+          echo "APP_ENV=${{ secrets.APP_ENV }}" >> .env
+          echo "REDIS_HOST_NAME=${{ secrets.REDIS_HOST_NAME }}" >> .env
+          echo "REDIS_PORT=${{ secrets.REDIS_PORT }}" >> .env
+          echo "AWS_PROFILE=${{ secrets.AWS_PROFILE }}" >> .env
+          echo "AWS_REGION=${{ secrets.AWS_REGION }}" >> .env
+          echo "AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}" >> .env
+          echo "AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}" >> .env
+          echo "AWS_BUCKET_NAME=${{ secrets.AWS_BUCKET_NAME }}" >> .env
+          echo "SENDGRID_API_KEY=${{ secrets.SENDGRID_API_KEY }}" >> .env
+          echo "DOMINIO_API=${{ secrets.DOMINIO_API_MAIN }}" >> .env
+          echo "GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}" >> .env
+          echo "INDEX_LIDERIS_URL=${{ secrets.INDEX_LIDERIS_URL }}" >> .env
+          echo "OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}" >> .env
+
+
+      - name: Create app-lideris directory on EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.EC2_HOST_MAIN }} "mkdir -p /home/ubuntu/app-lideris"
+
+      - name: Sync files to EC2 using rsync
+        run: |
+          rsync -avz --exclude './certbot/conf' --exclude './certbot/www' ./ ubuntu@${{ secrets.EC2_HOST_MAIN }}:/home/ubuntu/app-lideris
+
+      - name: Copy .env file to EC2
+        run: |
+          scp -o StrictHostKeyChecking=no .env ubuntu@${{ secrets.EC2_HOST_MAIN }}:/home/ubuntu/app-lideris/
+
+      - name: Substitute variables in nginx.conf
+        run: |
+          ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.EC2_HOST_MAIN }} "export DOMINIO_API=${{ secrets.DOMINIO_API_MAIN }} && envsubst '\$DOMINIO_API' < /home/ubuntu/app-lideris/nginx/nginx.conf > /home/ubuntu/app-lideris/nginx/nginx.conf.tmp && mv /home/ubuntu/app-lideris/nginx/nginx.conf.tmp /home/ubuntu/app-lideris/nginx/nginx.conf"
+
+      - name: SSH and Deploy
+        run: |
+          ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=60 -o ServerAliveCountMax=3 ubuntu@${{ secrets.EC2_HOST_MAIN }} << 'EOF'
+            # Cambiar al directorio de la app
+            cd /home/ubuntu/app-lideris
+
+            # Descargar los últimos cambios de la rama main
+            git pull origin main
+
+            # Eliminar contenedores conflictivos uno por uno
+            if [ "$(sudo docker ps -aq -f name=Lideris)" ]; then
+              echo "Removing existing container: Lideris"
+              sudo docker rm -f Lideris
+            fi
+
+            if [ "$(sudo docker ps -aq -f name=certbot)" ]; then
+              echo "Removing existing container: certbot"
+              sudo docker rm -f certbot
+            fi
+
+            if [ "$(sudo docker ps -aq -f name=nginx)" ]; then
+              echo "Removing existing container: nginx"
+              sudo docker rm -f nginx
+            fi
+
+            # Eliminar contenedores pero no los volúmenes
+            sudo docker-compose down
+            sudo docker-compose up -d --build --timeout=600
+          EOF

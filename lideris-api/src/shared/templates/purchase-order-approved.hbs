@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Reina Catalina</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        /* Container Principal */
+        .email-wrapper {
+            width: 100%;
+            background-color: #f5f5f5;
+            padding: 20px 0;
+        }
+        
+        .email-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        
+        /* SECCIÓN 1: Header */
+        .header {
+            padding: 40px 60px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 180px;
+            height: auto;
+        }
+        
+        .brand-name {
+            color: #4a2c2a;
+            font-size: 28px;
+            line-height: 1.2;
+        }
+        
+        .brand-name span {
+            font-size: 32px;
+            letter-spacing: 2px;
+            display: block;
+        }
+        
+        /* SECCIÓN 2: Saludo */
+        .greeting {
+            padding: 60px 60px 30px 60px;
+        }
+        
+        .greeting h1 {
+            color: #2c2c2c;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+        
+        /* SECCIÓN 3: Mensaje Principal */
+        .message {
+            padding: 0 60px 30px 60px;
+        }
+        
+        .message p {
+            color: #2c2c2c;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .message p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .message strong {
+            font-weight: bold;
+        }
+        
+        /* SECCIÓN 4: Firma */
+        .signature {
+            padding: 30px 60px 60px 60px;
+        }
+        
+        .signature p {
+            color: #2c2c2c;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* SECCIÓN 5: Footer */
+        .footer {
+            background-color: #551C25;
+            padding: 40px 60px;
+            color: #ffffff;
+        }
+        
+        .footer-logo-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            width: 100px;
+            height: auto;
+        }
+        
+        .footer-divider {
+            width: 1px;
+            height: 50px;
+            background-color: rgba(255,255,255,0.3);
+            margin: 0 20px;
+        }
+        
+        .powered-by {
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .powered-by .brand {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .powered-by .suite {
+            font-size: 12px;
+        }
+        
+        .footer-copyright {
+            font-size: 14px;
+            color: #ffffff;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .footer-contact {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .footer-contact a {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        
+        .footer-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            padding-right: 20px;
+            border-right: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .footer-links a:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 640px) {
+            .email-wrapper {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo-img {
+                margin-bottom: 7px;
+                margin-right: 0;
+            }
+            
+            .brand-name {
+                font-size: 24px;
+            }
+            
+            .brand-name span {
+                font-size: 28px;
+            }
+            
+            .greeting {
+                padding: 40px 20px 20px 20px;
+            }
+            
+            .greeting h1 {
+                font-size: 24px;
+            }
+            
+            .message {
+                padding: 0 20px 20px 20px;
+            }
+            
+            .message p {
+                font-size: 15px;
+                text-align: left;
+            }
+            
+            .signature {
+                padding: 20px 20px 40px 20px;
+            }
+            
+            .signature p {
+                font-size: 15px;
+            }
+            
+            .footer {
+                padding: 30px 20px;
+            }
+            
+            .footer-logo-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .footer-divider {
+                display: none;
+            }
+            
+            .powered-by {
+                margin-top: 15px;
+            }
+            
+            .footer-copyright,
+            .footer-contact {
+                font-size: 13px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .footer-links a {
+                border-right: none;
+                padding-right: 0;
+            }
+        }
+        
+        @media only screen and (max-width: 480px) {
+            .brand-name {
+                font-size: 20px;
+            }
+            
+            .brand-name span {
+                font-size: 24px;
+            }
+            
+            .greeting h1 {
+                font-size: 20px;
+            }
+            
+            .message p {
+                font-size: 14px;
+            }
+            
+            .signature p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Container Principal -->
+    <div class="email-wrapper">
+        <div class="email-container">
+            
+            <!-- SECCIÓN 1: Header con Logo -->
+            <div class="header">
+                <div class="header-content">
+                    {{!-- <img src={{svg "companyLogoUrl"}} alt="{{companyName}}" class="logo-img"> --}}
+                    <img src="{{companyLogoUrl}}" alt="{{companyName}}" class="logo-img">
+                </div>
+            </div>
+            
+            <!-- SECCIÓN 2: Saludo -->
+            <div class="greeting">
+                <h1>Estimado/a  {{supplierName}},</h1>
+            </div>
+            
+            <!-- SECCIÓN 3: Mensaje Principal -->
+            <div class="message">
+                <p>
+                    Por medio de este mensaje le informamos que la orden de compra <strong>#{{serial}}</strong>, emitida el <strong>{{emissionDate}}</strong>, ha sido aprovada satisfactoriamente en el sistema Lideris. <strong>Se asignará un responsable, quien dará continuidad al proceso correspondiente.</strong>
+                </p>
+               
+                <p>
+                    Agradecemos su gestión y quedamos atentos en caso de requerir información adicional.
+                </p>
+            </div>
+            
+            <!-- SECCIÓN 4: Firma -->
+            <div class="signature">
+                <p>
+                    Atentamente,<br>
+                    Área de compras<br>
+                    {{companyName}}
+                </p>
+            </div>
+            
+            <!-- SECCIÓN 5: Footer -->
+            <div class="footer">
+                
+                <!-- Logo y Powered by -->
+                <div class="footer-logo-section">
+                    <img src="{{secondaryLogoUrl}}" alt="Logo" class="footer-logo">
+                    <div class="footer-divider"></div>
+                    <div class="powered-by">
+                        Powered by:<br>
+                        <span class="brand">Lideris</span>
+                        <span class="suite">suite</span>
+                    </div>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="footer-copyright">
+                    © 2025 {{companyName}}. Todos los derechos reservados. {{companyAddress}}
+                </div>
+                
+                <!-- Contacto -->
+                <div class="footer-contact">
+                    ¿Necesitas ayuda? Contáctanos en 
+                    <a href="mailto:{{companyEmail}}">{{companyEmail}}</a>. 
+                    Si este correo no es para ti o deseas dejar de recibir mensajes, puedes 
+                    <a href="#">dejar de recibir estos mensajes</a>.
+                </div>
+                
+                <!-- Links Footer -->
+                <div class="footer-links">
+                    <a href="#">Términos de uso</a>
+                    <a href="#">Políticas de privacidad</a>
+                    <a href="#">Contáctanos</a>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+    
+</body>
+</html>

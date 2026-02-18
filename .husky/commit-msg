@@ -1,5 +1,1 @@
-# Only run commitizen if we're in an interactive terminal
-if [ -t 0 ]; then
-  exec < /dev/tty && node_modules/.bin/cz --hook || true
-fi
 npx --no -- commitlint --edit ${1}

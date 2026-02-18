@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lideris
+    restart: on-failure  # Reinicio en caso de fallo....
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 60s
+    environment:
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+      JWT_SECRET: ${JWT_SECRET}
+      MONGO_STRING_CONNECTION: ${MONGO_STRING_CONNECTION}
+      PORT: ${PORT}
+      REDIS_HOST_NAME: redis
+      REDIS_PORT: 6379
+      AWS_PROFILE: ${AWS_PROFILE}
+      AWS_REGION: ${AWS_REGION}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_BUCKET_NAME: ${AWS_BUCKET_NAME}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY}
+    expose:
+      - "5500"
+    networks:
+      - app-network
+    depends_on:
+      - redis
+    logging:
+      driver: "local"  # Usa el controlador de logs local
+      options:
+        max-size: "10m"     # Limita el tamaño máximo del archivo de log
+        max-file: "3"       # Limita el número de archivos de log rotados
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    depends_on:
+      - api
+    environment:
+      - DOMINIO_API=${DOMINIO_API}  # Pasar la variable de entorno DOMINIO_API
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf  # Mapea el archivo de configuración
+      - ./certbot/conf:/etc/letsencrypt            # Certificados SSL generados por Certbot
+      - ./certbot/www:/var/www/certbot             # Directorio para validación de Certbot
+    ports:
+      - "80:80"   # Exponer el puerto 80 al exterior (HTTP)
+      - "443:443" # Exponer el puerto 443 al exterior (HTTPS)
+    networks:
+      - app-network
+    logging:
+      driver: "local"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; certbot certonly --webroot --webroot-path=/var/www/certbot --email gerencia@pangeasoluciones.com --agree-tos --no-eff-email --force-renewal -d ${DOMINIO_API}; while :; do certbot renew; sleep 12h; done'"
+  
+  redis:
+    image: redis:latest
+    container_name: lideris_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes  
+volumes:
+  redis_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

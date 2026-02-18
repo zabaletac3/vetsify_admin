@@ -1,0 +1,46 @@
+import { Types } from 'mongoose';
+
+export interface IProduct {
+  name: string;
+  brand?: string;
+  description: string;
+  companyId: Types.ObjectId;
+  departmentId: Types.ObjectId;
+  categoryId: Types.ObjectId;
+  supplierId?: Types.ObjectId;
+  requiresBatch?: boolean;
+  weight?: number;
+  dimensions?: string;
+  unitMeasure?: string;
+  images?: string[];
+  laboratory?: string;
+  invimaCode?: string;
+  batchNumber?: string;
+  batchExpirationDate?: Date;
+  cumCode?: string;
+  invimaStatus?: string;
+  invimaExpirationDate?: Date;
+  medicationType?: string;
+  pharmaceuticalForm?: string;
+  activePrinciple?: string;
+  concentration?: string;
+  commercialPresentation?: string;
+  requiresMedicalPrescription?: boolean;
+  hasSpecialControl?: boolean;
+  specialControlType?: string;
+  applicableSex?: string;
+  qrCode?: string;
+  ivaExempt?: boolean;
+  storageConditions?: string;
+  therapeuticIndications?: string;
+  contraindications?: string;
+  temperatureRequirements?: string;
+  price?: number;
+  priceRegulated?: boolean;
+  maxRegulatedPrice?: number;
+  requiresTraceability?: boolean;
+  minStockLevel?: number;
+  isActive?: boolean;
+  deletedAt?: Date;
+  refCode?: string;
+}
