@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vetsify Admin Template
 
-## Getting Started
+Template de dashboard basado en la arquitectura de Lideris.
 
-First, run the development server:
+## Caracteristicas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** con App Router
+- **React 19**
+- **Tailwind CSS v4**
+- **shadcn/ui** con estructura atomic design (atoms/molecules/organisms/templates)
+- **Redux Toolkit** con persistencia (redux-persist)
+- **next-themes** para modo oscuro/claro
+- **TypeScript** configurado
+- **DM Sans** como fuente principal
+- Sistema de **variables CSS dinamicas** para theming
+
+## Estructura de Carpetas
+
+```
+src/
+  app/                    # App Router de Next.js
+    (routes)/             # Rutas agrupadas
+      auth/               # Autenticacion
+    layout.tsx            # Layout principal
+    page.tsx              # Pagina de inicio
+    providers.tsx         # Providers de la aplicacion
+    globals.css           # Estilos globales
+  components/
+    ui/                   # Componentes UI (shadcn)
+      atoms/              # Componentes atomicos (button, badge, etc.)
+      molecules/          # Componentes moleculares
+      organisms/          # Componentes organismos
+      templates/          # Templates de pagina
+      layouts/            # Layouts reutilizables
+  contexts/               # Contextos de React
+  hooks/                  # Custom hooks
+  lib/                    # Utilidades y helpers
+  state/                  # Redux store y slices
+  styles/                 # Estilos adicionales
+  types/                  # Tipos TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts Disponibles
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Desarrollo
+pnpm dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Build
+pnpm build
 
-## Learn More
+# Lint
+pnpm lint
 
-To learn more about Next.js, take a look at the following resources:
+# Formatear codigo
+pnpm format
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Tests
+pnpm test
+pnpm test:watch
+pnpm test:coverage
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Instalacion
 
-## Deploy on Vercel
+```bash
+# Instalar dependencias
+pnpm install
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Iniciar servidor de desarrollo
+pnpm dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Configuracion
+
+El proyecto utiliza:
+- **next.config.ts** para configuracion de Next.js
+- **tailwind.config.ts** para configuracion de Tailwind
+- **tsconfig.json** con path aliases (@/*)
+- **components.json** configuracion de shadcn/ui
+
+## Sistema de Theming
+
+El proyecto utiliza variables CSS dinamicas para soportar temas light/dark:
+- Variables en `:root` para tema claro
+- Variables en `.dark` para tema oscuro
+- Todas las variables usan el prefijo `--dynamic-*`
+
+## Licencia
+
+MIT

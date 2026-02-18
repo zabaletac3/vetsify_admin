@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --radius: 0.5rem;
+
+  /* Variables dinamicas - valores por defecto */
+  --dynamic-background: oklch(1 0 0);
+  --dynamic-foreground: oklch(0.141 0.005 285.823);
+  --dynamic-card: oklch(1 0 0);
+  --dynamic-card-foreground: oklch(0.141 0.005 285.823);
+  --dynamic-popover: oklch(1 0 0);
+  --dynamic-popover-foreground: oklch(0.141 0.005 285.823);
+  --dynamic-primary: oklch(0.45 0.28 295.56);
+  --dynamic-primary-foreground: oklch(0.969 0.016 293.756);
+  --dynamic-secondary: oklch(0.967 0.001 286.375);
+  --dynamic-secondary-foreground: oklch(0.21 0.006 285.885);
+  --dynamic-muted: oklch(0.967 0.001 286.375);
+  --dynamic-muted-foreground: oklch(0.552 0.016 285.938);
+  --dynamic-accent: oklch(0.967 0.001 286.375);
+  --dynamic-accent-foreground: oklch(0.21 0.006 285.885);
+  --dynamic-destructive: oklch(0.577 0.245 27.325);
+  --dynamic-border: oklch(0.92 0.004 286.32);
+  --dynamic-input: oklch(0.92 0.004 286.32);
+  --dynamic-ring: oklch(0.606 0.25 292.717);
+  --dynamic-chart-1: var(--dynamic-primary);
+  --dynamic-chart-2: oklch(0.7 0.15 195);
+  --dynamic-chart-3: oklch(0.6 0.15 280);
+  --dynamic-chart-4: oklch(0.7 0.2 340);
+  --dynamic-chart-5: oklch(0.6 0.05 285);
+  --dynamic-sidebar: oklch(0.985 0 0);
+  --dynamic-sidebar-foreground: oklch(0.141 0.005 285.823);
+  --dynamic-sidebar-primary: oklch(0.606 0.25 292.717);
+  --dynamic-sidebar-primary-foreground: oklch(0.55 0.28 295);
+  --dynamic-sidebar-accent: oklch(0.967 0.0029 264.54);
+  --dynamic-sidebar-accent-foreground: oklch(0.2101 0.0318 264.66);
+  --dynamic-sidebar-border: oklch(0.92 0.004 286.32);
+  --dynamic-sidebar-ring: oklch(0.65 0.01 286.375);
+
+  /* Variables que usan las dinamicas */
+  --background: var(--dynamic-background);
+  --foreground: var(--dynamic-foreground);
+  --card: var(--dynamic-card);
+  --card-foreground: var(--dynamic-card-foreground);
+  --popover: var(--dynamic-popover);
+  --popover-foreground: var(--dynamic-popover-foreground);
+  --primary: var(--dynamic-primary);
+  --primary-foreground: var(--dynamic-primary-foreground);
+  --secondary: var(--dynamic-secondary);
+  --secondary-foreground: var(--dynamic-secondary-foreground);
+  --muted: var(--dynamic-muted);
+  --muted-foreground: var(--dynamic-muted-foreground);
+  --accent: var(--dynamic-accent);
+  --accent-foreground: var(--dynamic-accent-foreground);
+  --destructive: var(--dynamic-destructive);
+  --border: var(--dynamic-border);
+  --input: var(--dynamic-input);
+  --ring: var(--dynamic-ring);
+  --chart-1: var(--dynamic-chart-1);
+  --chart-2: var(--dynamic-chart-2);
+  --chart-3: var(--dynamic-chart-3);
+  --chart-4: var(--dynamic-chart-4);
+  --chart-5: var(--dynamic-chart-5);
+  --sidebar: var(--dynamic-sidebar);
+  --sidebar-foreground: var(--dynamic-sidebar-foreground);
+  --sidebar-primary: var(--dynamic-sidebar-primary);
+  --sidebar-primary-foreground: var(--dynamic-sidebar-primary-foreground);
+  --sidebar-accent: var(--dynamic-sidebar-accent);
+  --sidebar-accent-foreground: var(--dynamic-sidebar-accent-foreground);
+  --sidebar-border: var(--dynamic-sidebar-border);
+  --sidebar-ring: var(--dynamic-sidebar-ring);
+
+  --font-family-base: var(--font-dm-sans);
+  --font-size-base: 1rem;
+  --line-height-base: 1.5;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+}
+
+.dark {
+  /* Variables dinamicas para modo oscuro */
+  --dynamic-background: oklch(0.141 0.005 285.823);
+  --dynamic-foreground: oklch(0.985 0 0);
+  --dynamic-card: oklch(0.21 0.006 285.885);
+  --dynamic-card-foreground: oklch(0.985 0 0);
+  --dynamic-popover: oklch(0.21 0.006 285.885);
+  --dynamic-popover-foreground: oklch(0.985 0 0);
+  --dynamic-primary: oklch(0.541 0.281 293.009);
+  --dynamic-primary-foreground: oklch(0.969 0.016 293.756);
+  --dynamic-secondary: oklch(0.274 0.006 286.033);
+  --dynamic-secondary-foreground: oklch(0.985 0 0);
+  --dynamic-muted: oklch(0.274 0.006 286.033);
+  --dynamic-muted-foreground: oklch(0.705 0.015 286.067);
+  --dynamic-accent: oklch(0.274 0.006 286.033);
+  --dynamic-accent-foreground: oklch(0.985 0 0);
+  --dynamic-destructive: oklch(0.704 0.191 22.216);
+  --dynamic-border: oklch(1 0 0 / 10%);
+  --dynamic-input: oklch(1 0 0 / 15%);
+  --dynamic-ring: oklch(0.541 0.281 293.009);
+  --dynamic-chart-1: var(--dynamic-primary);
+  --dynamic-chart-2: oklch(0.7 0.15 195);
+  --dynamic-chart-3: oklch(0.6 0.15 280);
+  --dynamic-chart-4: oklch(0.7 0.2 340);
+  --dynamic-chart-5: oklch(0.6 0.05 285);
+  --dynamic-sidebar: oklch(0.21 0.006 285.885);
+  --dynamic-sidebar-foreground: oklch(0.985 0 0);
+  --dynamic-sidebar-primary: oklch(0.541 0.281 293.009);
+  --dynamic-sidebar-primary-foreground: oklch(0.55 0.28 295);
+  --dynamic-sidebar-accent: oklch(0.97 0.02 295);
+  --dynamic-sidebar-accent-foreground: oklch(0.55 0.28 295);
+  --dynamic-sidebar-border: oklch(1 0 0 / 10%);
+  --dynamic-sidebar-ring: oklch(0.65 0.01 286.375);
+
+  /* Las variables principales siguen usando las dinamicas */
+  --background: var(--dynamic-background);
+  --foreground: var(--dynamic-foreground);
+  --card: var(--dynamic-card);
+  --card-foreground: var(--dynamic-card-foreground);
+  --popover: var(--dynamic-popover);
+  --popover-foreground: var(--dynamic-popover-foreground);
+  --primary: var(--dynamic-primary);
+  --primary-foreground: var(--dynamic-primary-foreground);
+  --secondary: var(--dynamic-secondary);
+  --secondary-foreground: var(--dynamic-secondary-foreground);
+  --muted: var(--dynamic-muted);
+  --muted-foreground: var(--dynamic-muted-foreground);
+  --accent: var(--dynamic-accent);
+  --accent-foreground: var(--dynamic-accent-foreground);
+  --destructive: var(--dynamic-destructive);
+  --border: var(--dynamic-border);
+  --input: var(--dynamic-input);
+  --ring: var(--dynamic-ring);
+  --chart-1: var(--dynamic-chart-1);
+  --chart-2: var(--dynamic-chart-2);
+  --chart-3: var(--dynamic-chart-3);
+  --chart-4: var(--dynamic-chart-4);
+  --chart-5: var(--dynamic-chart-5);
+  --sidebar: var(--dynamic-sidebar);
+  --sidebar-foreground: var(--dynamic-sidebar-foreground);
+  --sidebar-primary: var(--dynamic-sidebar-primary);
+  --sidebar-primary-foreground: var(--dynamic-sidebar-primary-foreground);
+  --sidebar-accent: var(--dynamic-sidebar-accent);
+  --sidebar-accent-foreground: var(--dynamic-sidebar-accent-foreground);
+  --sidebar-border: var(--dynamic-sidebar-border);
+  --sidebar-ring: var(--dynamic-sidebar-ring);
+}
+
+@layer base {
+  :root {
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: var(--dynamic-sidebar-accent);
+    --sidebar-accent-foreground: var(--dynamic-sidebar-accent-foreground);
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: var(--dynamic-sidebar-accent);
+    --sidebar-accent-foreground: var(--dynamic-sidebar-accent-foreground);
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-family-base) !important;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+  }
+}
