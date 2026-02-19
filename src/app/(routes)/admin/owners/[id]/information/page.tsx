@@ -1,6 +1,6 @@
 "use client";
 import { useParams, useRouter } from "next/navigation";
-import { Pencil, Power, PowerOff } from "lucide-react";
+import { Pencil, Power, PowerOff, PawPrint, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/atoms/button";
 import { Skeleton } from "@/components/ui/atoms/skeleton";
 import LayoutTwo from "@/components/ui/layouts/base/LayoutTwo";
@@ -11,6 +11,7 @@ import InfoCard from "@/components/ui/organisms/Cards/ReviewInfo/InfoCard";
 import OwnerActivityLogs from "@/components/ui/organisms/DataTable/Owners/ActivityLogs/OwnerActivityLogs";
 import OwnerDocuments from "@/components/ui/organisms/Information/Owners/OwnerDocuments";
 import { useOwnerInformationViewModel } from "./viewModel";
+import { toast } from "sonner";
 
 export default function OwnerInformationPage() {
   const params = useParams();
@@ -25,7 +26,8 @@ export default function OwnerInformationPage() {
     activeTab,
     handleTabChange,
     contactInformation,
-    metadataInformation,
+    resumenInformation,
+    lastVisitInformation,
     historyInformation,
     documentsInformation,
     historyPagination,
@@ -77,8 +79,16 @@ export default function OwnerInformationPage() {
                 items={contactInformation}
               />
             }
+            SectionTwo={
+              lastVisitInformation.length > 0 ? (
+                <InfoCard
+                  mainTitle="Última Visita"
+                  items={lastVisitInformation}
+                />
+              ) : undefined
+            }
             SectionThree={
-              <InfoCard mainTitle="Metadata" items={metadataInformation} />
+              <InfoCard mainTitle="Resumen" items={resumenInformation} />
             }
           />
         );
@@ -131,6 +141,22 @@ export default function OwnerInformationPage() {
             text: isActive ? "Activo" : "Inactivo",
           }}
           dataContent={[
+            {
+              dataButton: {
+                label: "Crear mascota",
+                icon: PawPrint,
+                variant: "outline",
+                onClick: () => toast("Funcionalidad en implementación"),
+              },
+            },
+            {
+              dataButton: {
+                label: "Agendar cita",
+                icon: Calendar,
+                variant: "outline",
+                onClick: () => toast("Funcionalidad en implementación"),
+              },
+            },
             {
               dataButton: {
                 label: "Editar",

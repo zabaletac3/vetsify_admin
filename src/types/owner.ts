@@ -75,7 +75,28 @@ export interface OwnerDocument {
   uploadedAt: string;
 }
 
+export interface OwnerPatient {
+  id: string;
+  name: string;
+  species: string;
+  breed: string;
+  avatar_url?: string;
+}
+
+export type VisitStatus = "completed" | "in_progress" | "cancelled";
+
+export interface OwnerVisit {
+  id: string;
+  date: string;
+  patientName: string;
+  veterinarian: string;
+  serviceType: string;
+  status: VisitStatus;
+}
+
 export interface OwnerWithDetails extends Owner {
   history: OwnerHistoryItem[];
   documents: OwnerDocument[];
+  patients: OwnerPatient[];
+  lastVisit?: OwnerVisit;
 }

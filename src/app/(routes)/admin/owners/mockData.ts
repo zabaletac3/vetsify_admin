@@ -358,3 +358,48 @@ export function generateMockDocuments(
     },
   ];
 }
+
+export function generateMockPatients(
+  ownerId: string,
+): import("@/types/owner").OwnerPatient[] {
+  return [
+    {
+      id: `${ownerId}-patient-1`,
+      name: "Max",
+      species: "Perro",
+      breed: "Golden Retriever",
+      avatar_url: "https://i.pravatar.cc/150?u=max",
+    },
+    {
+      id: `${ownerId}-patient-2`,
+      name: "Luna",
+      species: "Gato",
+      breed: "Siamés",
+      avatar_url: "https://i.pravatar.cc/150?u=luna",
+    },
+  ];
+}
+
+export function generateMockLastVisit(
+  ownerId: string,
+): import("@/types/owner").OwnerVisit | undefined {
+  const ownersWithVisit = [
+    "507f1f77bcf86cd799439011",
+    "507f1f77bcf86cd799439012",
+    "507f1f77bcf86cd799439013",
+    "507f1f77bcf86cd799439014",
+  ];
+
+  if (!ownersWithVisit.includes(ownerId)) {
+    return undefined;
+  }
+
+  return {
+    id: `${ownerId}-visit-1`,
+    date: "2024-06-15T10:30:00Z",
+    patientName: "Max",
+    veterinarian: "Dr. María González",
+    serviceType: "Consulta general",
+    status: "completed",
+  };
+}

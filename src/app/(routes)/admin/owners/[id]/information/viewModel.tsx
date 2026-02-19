@@ -90,37 +90,27 @@ export function useOwnerInformationViewModel(ownerId: string) {
     ];
   }, [owner]);
 
-  const metadataInformation: ApplicantInformationItem[] = useMemo(() => {
+  const resumenInformation: ApplicantInformationItem[] = useMemo(() => {
     if (!owner) return [];
+    const patientsCount = owner.patients?.length || 0;
     const items: ApplicantInformationItem[] = [
       {
         itemOne: {
-          title: "Fecha de creación",
-          description: format(
-            new Date(owner.created_at),
-            "d 'de' MMMM 'de' yyyy",
-          ),
+          title: "Mascotas registradas",
+          description: `${patientsCount} ${patientsCount === 1 ? "mascota" : "mascotas"}`,
         },
         itemTwo: {
-          title: "Última actualización",
-          description: format(
-            new Date(owner.updated_at),
-            "d 'de' MMMM 'de' yyyy",
-          ),
+          title: "Citas programadas este mes",
+          description: "2 citas",
+        },
+      },
+      {
+        itemOne: {
+          title: "Saldo pendiente",
+          description: "$150.000 COP",
         },
       },
     ];
-    if (owner.deleted_at) {
-      items.push({
-        itemOne: {
-          title: "Desactivado el",
-          description: format(
-            new Date(owner.deleted_at),
-            "d 'de' MMMM 'de' yyyy",
-          ),
-        },
-      });
-    }
     return items;
   }, [owner]);
 
@@ -130,6 +120,38 @@ export function useOwnerInformationViewModel(ownerId: string) {
 
   const documentsInformation: OwnerDocument[] = useMemo(() => {
     return owner?.documents || [];
+  }, [owner]);
+
+  const lastVisitInformation: ApplicantInformationItem[] = useMemo(() => {
+    if (!owner?.lastVisit) return [];
+    const visit = owner.lastVisit;
+    const statusLabels: Record<string, string> = {
+      completed: "Completada",
+      in_progress: "En progreso",
+      cancelled: "Cancelada",
+    };
+    return [
+      {
+        itemOne: {
+          title: "Fecha",
+          description: format(new Date(visit.date), "d 'de' MMMM 'de' yyyy"),
+        },
+        itemTwo: {
+          title: "Mascota",
+          description: visit.patientName,
+        },
+      },
+      {
+        itemOne: {
+          title: "Veterinario",
+          description: visit.veterinarian,
+        },
+        itemTwo: {
+          title: "Tipo de servicio",
+          description: visit.serviceType,
+        },
+      },
+    ];
   }, [owner]);
 
   const historyPagination = useMemo(() => {
@@ -179,9 +201,10 @@ export function useOwnerInformationViewModel(ownerId: string) {
     activeTab,
     handleTabChange,
     contactInformation,
-    metadataInformation,
+    resumenInformation,
     historyInformation,
     documentsInformation,
+    lastVisitInformation,
     historyPagination,
     documentsPagination,
     handleHistoryPageChange,

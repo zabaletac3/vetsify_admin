@@ -9,6 +9,8 @@ import {
   mockOwnerSummaryResponse,
   generateMockHistory,
   generateMockDocuments,
+  generateMockPatients,
+  generateMockLastVisit,
 } from "@/app/(routes)/admin/owners/mockData";
 import { ListOwnerProps } from "@/core/services/owners/allOwners";
 import { getOwnerStatus, ownerStatusConfig } from "@/constants/enums/status";
@@ -199,6 +201,8 @@ export async function fetchMockOwnerById(ownerId: string): Promise<{
       ...owner,
       history: generateMockHistory(ownerId),
       documents: generateMockDocuments(ownerId),
+      patients: generateMockPatients(ownerId),
+      lastVisit: generateMockLastVisit(ownerId),
     },
   };
 }
