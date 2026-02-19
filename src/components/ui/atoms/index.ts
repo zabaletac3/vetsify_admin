@@ -10,3 +10,7 @@ export * from "./sheet";
 export * from "./tooltip";
 export * from "./skeleton";
 export * from "./input";
+export * from "./table";
+export * from "./card";
+export * from "./popover";
+export * from "./calendar";
