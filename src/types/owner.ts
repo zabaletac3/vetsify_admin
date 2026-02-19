@@ -53,3 +53,29 @@ export interface OwnerSummaryResponse {
   success: boolean;
   message?: string;
 }
+
+export interface OwnerHistoryItem {
+  id: string;
+  field: string;
+  oldValue: string;
+  newValue: string;
+  changedBy: string;
+  changedAt: string;
+}
+
+export type DocumentType = "pdf" | "image" | "other";
+
+export interface OwnerDocument {
+  id: string;
+  name: string;
+  type: DocumentType;
+  url: string;
+  size: number;
+  uploadedBy: string;
+  uploadedAt: string;
+}
+
+export interface OwnerWithDetails extends Owner {
+  history: OwnerHistoryItem[];
+  documents: OwnerDocument[];
+}

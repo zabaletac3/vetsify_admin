@@ -290,3 +290,71 @@ export const mockOwnerSummaryResponse: OwnerSummaryResponse = {
   success: true,
   data: mockOwnerSummary,
 };
+
+export function generateMockHistory(
+  ownerId: string,
+): import("@/types/owner").OwnerHistoryItem[] {
+  return [
+    {
+      id: `${ownerId}-hist-1`,
+      field: "email",
+      oldValue: "old@email.com",
+      newValue:
+        mockOwners.find((o) => o._id === ownerId)?.email || "nuevo@email.com",
+      changedBy: "admin@vetsify.com",
+      changedAt: "2024-06-01T10:00:00Z",
+    },
+    {
+      id: `${ownerId}-hist-2`,
+      field: "phone",
+      oldValue: "+57 300 000 0000",
+      newValue:
+        mockOwners.find((o) => o._id === ownerId)?.phone || "+57 300 111 1111",
+      changedBy: "admin@vetsify.com",
+      changedAt: "2024-05-15T14:30:00Z",
+    },
+    {
+      id: `${ownerId}-hist-3`,
+      field: "address",
+      oldValue: "Dirección anterior",
+      newValue:
+        mockOwners.find((o) => o._id === ownerId)?.address || "Nueva dirección",
+      changedBy: "system@vetsify.com",
+      changedAt: "2024-04-20T09:15:00Z",
+    },
+  ];
+}
+
+export function generateMockDocuments(
+  ownerId: string,
+): import("@/types/owner").OwnerDocument[] {
+  return [
+    {
+      id: `${ownerId}-doc-1`,
+      name: "Identificación oficial",
+      type: "pdf",
+      url: "/documents/owners/id_sample.pdf",
+      size: 1024000,
+      uploadedBy: "admin@vetsify.com",
+      uploadedAt: "2024-06-10T11:00:00Z",
+    },
+    {
+      id: `${ownerId}-doc-2`,
+      name: "Comprobante de domicilio",
+      type: "pdf",
+      url: "/documents/owners/address_proof.pdf",
+      size: 512000,
+      uploadedBy: "admin@vetsify.com",
+      uploadedAt: "2024-06-10T11:05:00Z",
+    },
+    {
+      id: `${ownerId}-doc-3`,
+      name: "Foto de mascota",
+      type: "image",
+      url: "/documents/owners/pet_photo.jpg",
+      size: 2048000,
+      uploadedBy: "admin@vetsify.com",
+      uploadedAt: "2024-06-12T15:30:00Z",
+    },
+  ];
+}

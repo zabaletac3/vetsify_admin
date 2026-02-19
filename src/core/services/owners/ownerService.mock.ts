@@ -7,6 +7,8 @@ import {
 import {
   mockOwners,
   mockOwnerSummaryResponse,
+  generateMockHistory,
+  generateMockDocuments,
 } from "@/app/(routes)/admin/owners/mockData";
 import { ListOwnerProps } from "@/core/services/owners/allOwners";
 import { getOwnerStatus, ownerStatusConfig } from "@/constants/enums/status";
@@ -100,6 +102,7 @@ export function useMockOwnersService(params: OwnerQueryParams = {}) {
       if (response.success) {
         const mappedData: ListOwnerProps[] = response.data.items.map(
           (owner) => ({
+            _id: owner._id,
             id: owner._id.slice(-8).toUpperCase(),
             name: owner.name || "N/A",
             email: owner.email || "N/A",
@@ -176,4 +179,62 @@ export function useMockOwnerSummaryService() {
     data,
     isLoading,
   };
+}
+
+export async function fetchMockOwnerById(ownerId: string): Promise<{
+  success: boolean;
+  data: import("@/types/owner").OwnerWithDetails;
+}> {
+  await simulateLatency();
+  const owner = mockOwners.find((o) => o._id === ownerId);
+  if (!owner)
+    return {
+      success: false,
+      data: {} as import("@/types/owner").OwnerWithDetails,
+    };
+
+  return {
+    success: true,
+    data: {
+      ...owner,
+      history: generateMockHistory(ownerId),
+      documents: generateMockDocuments(ownerId),
+    },
+  };
+}
+
+export function useMockOwnerByIdService(ownerId: string) {
+  const [data, setData] = useState<
+    import("@/types/owner").OwnerWithDetails | null
+  >(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  const loadOwner = useCallback(async () => {
+    if (!ownerId) {
+      setIsLoading(false);
+      return;
+    }
+    setIsLoading(true);
+    setIsError(false);
+    try {
+      const res = await fetchMockOwnerById(ownerId);
+      if (res.success) setData(res.data);
+      else setIsError(true);
+    } catch {
+      setIsError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [ownerId]);
+
+  useEffect(() => {
+    loadOwner();
+  }, [loadOwner]);
+
+  const refetch = useCallback(() => {
+    loadOwner();
+  }, [loadOwner]);
+
+  return { data, isLoading, isError, refetch };
 }

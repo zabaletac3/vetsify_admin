@@ -290,7 +290,7 @@ function ListOwners({
                               className="cursor-pointer text-foreground flex items-center gap-2 px-4 py-2"
                               onClick={() =>
                                 router.push(
-                                  `/admin/owners/${item.id}/information`,
+                                  `/admin/owners/${item._id}/information`,
                                 )
                               }
                             >

@@ -11,6 +11,7 @@ import {
 const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK_API === "true";
 
 export interface ListOwnerProps {
+  _id: string;
   id: string;
   name: string;
   email: string;
@@ -36,6 +37,7 @@ const formatOwnerDate = (dateString: string): string => {
 };
 
 const mapOwner = (owner: Owner): ListOwnerProps => ({
+  _id: owner._id,
   id: owner._id.slice(-8).toUpperCase(),
   name: owner.name || "N/A",
   email: owner.email || "N/A",
