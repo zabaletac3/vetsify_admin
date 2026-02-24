@@ -14,3 +14,7 @@ export * from "./table";
 export * from "./card";
 export * from "./popover";
 export * from "./calendar";
+export * from "./dialog";
+export * from "./form";
+export * from "./label";
+export * from "./select";

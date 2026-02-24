@@ -13,6 +13,6 @@ export const api = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Owners", "OwnerSummary"],
+  tagTypes: ["Owners", "OwnerSummary", "OwnerById"],
   endpoints: () => ({}),
 });

@@ -3,6 +3,7 @@ import {
   OwnerApiResponse,
   OwnerQueryParams,
   OwnerSummaryResponse,
+  Owner,
 } from "@/types/owner";
 
 const ownerRepository = api.injectEndpoints({
@@ -27,7 +28,27 @@ const ownerRepository = api.injectEndpoints({
       query: () => "/owners/summary",
       providesTags: ["OwnerSummary"],
     }),
+    getOwnerById: builder.query<
+      { data: Owner; success: boolean },
+      { id: string }
+    >({
+      query: ({ id }) => `/owners/${id}`,
+      providesTags: ["OwnerById"],
+    }),
+    updateOwner: builder.mutation<Owner, { id: string; data: Partial<Owner> }>({
+      query: ({ id, data }) => ({
+        url: `/owners/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["OwnerById", "Owners"],
+    }),
   }),
 });
 
-export const { useGetOwnersQuery, useGetOwnerSummaryQuery } = ownerRepository;
+export const {
+  useGetOwnersQuery,
+  useGetOwnerSummaryQuery,
+  useGetOwnerByIdQuery,
+  useUpdateOwnerMutation,
+} = ownerRepository;

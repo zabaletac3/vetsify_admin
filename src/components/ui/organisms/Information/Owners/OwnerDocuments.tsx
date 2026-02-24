@@ -114,12 +114,16 @@ export default function OwnerDocuments({
   const getFileIcon = (type: string) => {
     switch (type) {
       case "pdf":
-        return <FileText className="size-8 text-red-500" aria-hidden="true" />;
+        return (
+          <FileText className="size-8 text-foreground" aria-hidden="true" />
+        );
       case "image":
         // eslint-disable-next-line jsx-a11y/alt-text
-        return <Image className="size-8 text-blue-500" aria-hidden="true" />;
+        return <Image className="size-8 text-foreground" aria-hidden="true" />;
       default:
-        return <File className="size-8 text-gray-500" aria-hidden="true" />;
+        return (
+          <File className="size-8 text-muted-foreground" aria-hidden="true" />
+        );
     }
   };
 
@@ -347,7 +351,7 @@ export default function OwnerDocuments({
                       onClick={() => handleDownload(doc)}
                       className="text-muted-foreground hover:text-foreground"
                     >
-                      <Download className="size-4" />
+                      <Download className="size-3.5" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -355,7 +359,7 @@ export default function OwnerDocuments({
                       onClick={() => handleDelete(doc)}
                       className="text-muted-foreground hover:text-red-500"
                     >
-                      <Trash2 className="size-4" />
+                      <Trash2 className="size-3.5" />
                     </Button>
                   </div>
                 </div>

@@ -10,6 +10,7 @@ import StructureInformationForm from "@/components/ui/organisms/Forms/StructureI
 import InfoCard from "@/components/ui/organisms/Cards/ReviewInfo/InfoCard";
 import OwnerActivityLogs from "@/components/ui/organisms/DataTable/Owners/ActivityLogs/OwnerActivityLogs";
 import OwnerDocuments from "@/components/ui/organisms/Information/Owners/OwnerDocuments";
+import EditOwnerContactInformation from "@/components/ui/organisms/Dialogs/owners/EditOwnerContactInformation";
 import { useOwnerInformationViewModel } from "./viewModel";
 import { toast } from "sonner";
 
@@ -39,6 +40,11 @@ export default function OwnerInformationPage() {
     handleDeleteDocument,
     handleEdit,
     handleToggleStatus,
+    // Estados y handlers para edición
+    isContactDialogOpen,
+    setIsContactDialogOpen,
+    handleOpenContactDialog,
+    handleSaveContactInfo,
   } = useOwnerInformationViewModel(ownerId);
 
   if (isLoading) {
@@ -77,6 +83,8 @@ export default function OwnerInformationPage() {
               <InfoCard
                 mainTitle="Información de Contacto"
                 items={contactInformation}
+                showEditButton
+                onEdit={handleOpenContactDialog}
               />
             }
             SectionTwo={
@@ -184,7 +192,22 @@ export default function OwnerInformationPage() {
           variant="local"
         />
       }
-      content={renderTabContent()}
+      content={
+        <>
+          {renderTabContent()}
+          {/* Diálogos de edición */}
+          <EditOwnerContactInformation
+            open={isContactDialogOpen}
+            onOpenChange={setIsContactDialogOpen}
+            initialData={{
+              email: owner?.email || "",
+              phone: owner?.phone || "",
+              address: owner?.address || "",
+            }}
+            onSave={handleSaveContactInfo}
+          />
+        </>
+      }
     />
   );
 }

@@ -7,6 +7,7 @@ import {
   OwnerDocument,
 } from "@/types/owner";
 import { useMockOwnerByIdService } from "@/core/services/owners/ownerService.mock";
+import { useOwnerService } from "@/core/services/owners/ownerService";
 import { ApplicantInformationItem } from "@/components/ui/organisms/Cards/ReviewInfo/InfoCard";
 import { NavLink } from "@/components/ui/molecules/navigationMenu/ReviewNavigation";
 import { format } from "date-fns";
@@ -29,8 +30,12 @@ export function useOwnerInformationViewModel(ownerId: string) {
   const [historyPage, setHistoryPage] = useState(1);
   const [documentsPage, setDocumentsPage] = useState(1);
 
+  // Estados para los dialogs de edición
+  const [isContactDialogOpen, setIsContactDialogOpen] = useState(false);
+
   const mockService = useMockOwnerByIdService(ownerId);
   const apiService = useApiOwnerByIdService(ownerId);
+  const { updateOwnerService } = useOwnerService();
   const {
     data: owner,
     isLoading,
@@ -183,6 +188,7 @@ export function useOwnerInformationViewModel(ownerId: string) {
       }),
     [],
   );
+
   const handleToggleStatus = useCallback(() => {
     if (!owner) return;
     const newStatus = owner.deleted_at ? "activar" : "desactivar";
@@ -191,6 +197,24 @@ export function useOwnerInformationViewModel(ownerId: string) {
       { description: `El propietario será ${newStatus}ado` },
     );
   }, [owner]);
+
+  // Handlers para los dialogs de edición
+  const handleOpenContactDialog = useCallback(() => {
+    setIsContactDialogOpen(true);
+  }, []);
+
+  const handleSaveContactInfo = useCallback(
+    async (data: { email: string; phone: string; address: string }) => {
+      if (!owner) return;
+      await updateOwnerService(owner._id, {
+        email: data.email,
+        phone: data.phone,
+        address: data.address,
+      });
+      await refetch();
+    },
+    [owner, refetch, updateOwnerService],
+  );
 
   return {
     owner,
@@ -214,5 +238,10 @@ export function useOwnerInformationViewModel(ownerId: string) {
     handleDeleteDocument,
     handleEdit,
     handleToggleStatus,
+    // Estados y handlers para edición
+    isContactDialogOpen,
+    setIsContactDialogOpen,
+    handleOpenContactDialog,
+    handleSaveContactInfo,
   };
 }
